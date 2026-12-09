@@ -3,7 +3,7 @@
 from functools import lru_cache 
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 ANSWERS_FILE = DATA_DIR / "answers.txt"          # cfreshman: 2,315 possible solutions
 VALID_WORDS_FILE = DATA_DIR / "valid_words.txt"  # dracos: 14,855 allowed guesses
 

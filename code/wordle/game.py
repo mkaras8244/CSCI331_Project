@@ -59,7 +59,7 @@ class WordleGame:
 
         self.history: list[GuessResult] = []
 
-    # ----- state -----
+    # state
 
     @property
     def guesses_made(self) -> int:
@@ -67,7 +67,7 @@ class WordleGame:
 
     @property
     def guesses_remaining(self) -> int:
-        return self.guesses - len(self.history) 
+        return self.max_guesses - len(self.history)
 
     @property
     def status(self) -> GameStatus:
@@ -93,7 +93,7 @@ class WordleGame:
                 states[letter] = max(tile, states.get(letter, Tile.GRAY))
         return states
 
-    # ----- actions -----
+    # actions
 
     def validate(self, word: str) -> str | None:
         """Return why `word` would be rejected, or None if it is an acceptable guess."""
